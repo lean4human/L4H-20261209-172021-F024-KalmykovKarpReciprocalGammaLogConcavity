@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172021-F024-KalmykovKarpReciprocalGammaLogConcavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed real $x\\ge 0$, consider the reciprocal gamma series\n$$\nG_x(\\mu)=\\sum_{n=0}^{\\infty}\\frac{g_n x^n}{\\Gamma(\\mu+n)},\\qquad \\mu>0,\n$$\nwhere $\\Gamma$ is Euler’s gamma function. Show that the series converges to a positive value for every $\\mu>0$ and that $\\mu\\mapsto\\log G_x(\\mu)$ is concave on $(0,\\infty)$.",
+          "title": "Kalmykov–Karp Conjecture 1 on Log-Concavity of Reciprocal Gamma Series",
+          "value": "The conjecture asks whether log-concavity of the coefficient sequence alone gives concavity on the full positive real parameter interval. It would extend the unit-shift Turán inequality to arbitrary positive real shifts at each fixed $x\\ge 0$."
+        },
+        "zh": {
+          "statement": "对每个固定的实数 $x\\ge 0$，考虑倒数伽马级数\n$$\nG_x(\\mu)=\\sum_{n=0}^{\\infty}\\frac{g_n x^n}{\\Gamma(\\mu+n)},\\qquad \\mu>0,\n$$\n其中 $\\Gamma$ 为欧拉伽马函数。证明对每个 $\\mu>0$，级数收敛到正值，且 $\\mu\\mapsto\\log G_x(\\mu)$ 在 $(0,\\infty)$ 上为凹函数。",
+          "title": "Kalmykov–Karp 猜想 1 中倒数伽马级数的对数凹性",
+          "value": "猜想考察系数数列的对数凹性是否足以保证级数在整个正实参数区间上对数凹。若成立，对每个固定的 $x\\ge 0$，单位位移的 Turán 不等式就推广到任意正实数位移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "§3, Conjecture 1, first sentence, p. 9. Theorem 2 and equation (20) are on p. 8. The sequence convention is in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp posed the conjecture in their 2012 preprint. Theorem 2 proves strict discrete Wright log-concavity under the conjecture’s hypotheses, with the unit-shift formulation in equation (3). Theorem 1 proves strict log-concavity under the stronger assumption that the factorial-scaled sequence is log-concave.",
+        "revision": "62ddc9d0ff21e873f996145f870cf1bf64fd8254",
+        "sha256": "90d16f5821047bca7827d9a553f501272f3e6e3c647d4a0251d3c4c7d21eab41"
+      },
+      "state": "preparing",
+      "target_digest": "0a85e21772a49bd5e95aa398feb0a615dc93d82e2d5e792fe9d237229b21f46b"
+    }
+  }
 }
