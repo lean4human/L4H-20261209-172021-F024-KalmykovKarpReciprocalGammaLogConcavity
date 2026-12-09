@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed real $x\\ge 0$, consider the reciprocal gamma series\n$$\nG_x(\\mu)=\\sum_{n=0}^{\\infty}\\frac{g_n x^n}{\\Gamma(\\mu+n)},\\qquad \\mu>0,\n$$\nwhere $\\Gamma$ is Euler’s gamma function.",
+      "id": "reciprocal-gamma-series",
+      "lean_fragment": "    ∀ x : ℝ, 0 ≤ x →\n      let G : ℝ → ℝ := fun μ => ∑' n : ℕ, kalmykovKarpReciprocalGammaTerm g x μ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the series converges to a positive value for every $\\mu>0$ and that $\\mu\\mapsto\\log G_x(\\mu)$ is concave on $(0,\\infty)$.",
+      "id": "positive-sum-and-log-concavity",
+      "lean_fragment": "      (∀ μ : ℝ, 0 < μ →\n        Summable (kalmykovKarpReciprocalGammaTerm g x μ) ∧ 0 < G μ) ∧\n        ConcaveOn ℝ (Set.Ioi (0 : ℝ)) (fun μ => Real.log (G μ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(g_n)_{n\\ge 0}$ be a nonnegative real sequence with at least one positive term.",
+      "id": "nontrivial-nonnegative-coefficients",
+      "lean_fragment": "  ∀ g : ℕ → ℝ,\n    (∀ n : ℕ, 0 ≤ g n) →\n    (∃ n : ℕ, 0 < g n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $g_n^2\\ge g_{n-1}g_{n+1}$ for every integer $n\\ge 1$.",
+      "id": "adjacent-coefficient-log-concavity",
+      "lean_fragment": "    (∀ n : ℕ, g n * g (n + 2) ≤ g (n + 1) ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the convention of §1 that $g_N=0$ implies $g_{N+i}=0$ for every integer $i\\ge 0$.",
+      "id": "zero-tail",
+      "lean_fragment": "    (∀ N i : ℕ, g N = 0 → g (N + i) = 0) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62ddc9d0ff21e873f996145f870cf1bf64fd8254",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records equation (20) as an actual positive convergent sum for each fixed nonnegative real x and states concavity of its logarithm on the positive real interval.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed this conjecture in arXiv:1206.4814v1, §3, p. 9. Their Theorem 2 gives the discrete Wright result and their Theorem 1 treats the stronger factorial-scaled hypothesis.",
+      "motivation": "The conjecture asks whether ordinary log-concavity of the coefficients controls the logarithm of the reciprocal gamma series over the entire positive real parameter interval.",
+      "statement": "For each fixed real $x\\ge 0$, consider the reciprocal gamma series\n$$\nG_x(\\mu)=\\sum_{n=0}^{\\infty}\\frac{g_n x^n}{\\Gamma(\\mu+n)},\\qquad \\mu>0,\n$$\nwhere $\\Gamma$ is Euler’s gamma function. Show that the series converges to a positive value for every $\\mu>0$ and that $\\mu\\mapsto\\log G_x(\\mu)$ is concave on $(0,\\infty)$.",
+      "title": "Kalmykov–Karp Conjecture 1 on Log-Concavity of Reciprocal Gamma Series"
+    },
+    "zh": {
+      "contribution": "Lean 将式 (20) 写成每个固定非负实数 x 下的收敛正值级数，并在整个正实参数区间上陈述其对数的凹性。",
+      "credit": "S. I. Kalmykov 和 D. B. Karp 在 arXiv:1206.4814v1 第 3 节第 9 页提出猜想。其定理 2 给出离散 Wright 对数凹性，定理 1 处理阶乘加权系数满足对数凹性的情形。",
+      "motivation": "猜想询问系数数列的普通对数凹性是否足以保证倒数伽马级数在整个正实参数区间上对数凹。",
+      "statement": "对每个固定的实数 $x\\ge 0$，考虑倒数伽马级数\n$$\nG_x(\\mu)=\\sum_{n=0}^{\\infty}\\frac{g_n x^n}{\\Gamma(\\mu+n)},\\qquad \\mu>0,\n$$\n其中 $\\Gamma$ 为欧拉伽马函数。证明对每个 $\\mu>0$，级数收敛到正值，且 $\\mu\\mapsto\\log G_x(\\mu)$ 在 $(0,\\infty)$ 上为凹函数。",
+      "title": "Kalmykov–Karp 猜想 1 中倒数伽马级数的对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172021-F024-KalmykovKarpReciprocalGammaLogConcavity",
+  "review_scope": {
+    "boundary_cases": "At x = 0 the zeroth term survives. The domain excludes μ = 0. Finite positive prefixes are allowed and any first zero forces every later term to vanish.",
+    "correspondence": {
+      "conclusion": "For every admissible sequence and fixed real x ≥ 0 the series is summable with a positive sum at each μ > 0, and the logarithm of this sum is concave on the whole positive real interval.",
+      "correspondence": "Nontriviality is a positive entry under nonnegativity. The coefficient inequality is reindexed by using the center n+1. A local real tsum defines the same G used in Summable, positivity and ConcaveOn.",
+      "definitions": "Equation (20) uses the infinite sum of g_n x^n / Γ(μ+n). The paper’s §1 defines log-concavity as concavity of the logarithm of a positive function.",
+      "hypotheses": "The sequence is real, pointwise nonnegative, nontrivial, has a zero tail after any zero, and obeys the adjacent coefficient inequality for each center n ≥ 1.",
+      "reviewer": "site-review-Xsg0toSnELKsj839rOPe9DTtwuV7FbgCv-jG5b_5O4w",
+      "scope": "Conjecture 1 first sentence is the registered scope. The following coefficientwise Turánian question is registered separately. The authors’ discrete Wright theorem and their factorial-scaled theorem are partial results for the first sentence.",
+      "source_statement": "The first sentence of Conjecture 1 on p. 9 invokes Theorem 2 and asks for log-concavity of equation (20) on (0,∞) for each fixed real x ≥ 0."
+    },
+    "dependencies": "The target uses Mathlib’s real Gamma, real log, natural powers, real infinite sums and ConcaveOn. The convergence and positivity obligations specify the meaning of the series used in the paper.",
+    "domains": "The index set is ℕ with zero included. The coefficients, x, μ and the function values are real. The range of x is [0,∞) and the concavity interval for μ is (0,∞).",
+    "nonvacuity": "The constant unit sequence and the sequence supported at index zero are both admissible. Every admissible sequence has g₀ > 0 and the zeroth term is positive at each positive μ.",
+    "preparer": "site-publication-62ddc9d0ff21e873f996145f870cf1bf64fd8254",
+    "reviewer": "site-review-Xsg0toSnELKsj839rOPe9DTtwuV7FbgCv-jG5b_5O4w",
+    "source_sha256": "90d16f5821047bca7827d9a553f501272f3e6e3c647d4a0251d3c4c7d21eab41",
+    "target_digest": "0a85e21772a49bd5e95aa398feb0a615dc93d82e2d5e792fe9d237229b21f46b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "§3, Conjecture 1, first sentence, p. 9. Theorem 2 and equation (20) are on p. 8. The sequence convention is in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp posed the conjecture in their 2012 preprint. Theorem 2 proves strict discrete Wright log-concavity under the conjecture’s hypotheses, with the unit-shift formulation in equation (3). Theorem 1 proves strict log-concavity under the stronger assumption that the factorial-scaled sequence is log-concave.",
+    "revision": "62ddc9d0ff21e873f996145f870cf1bf64fd8254",
+    "sha256": "90d16f5821047bca7827d9a553f501272f3e6e3c647d4a0251d3c4c7d21eab41"
+  },
+  "source_digest": "90d16f5821047bca7827d9a553f501272f3e6e3c647d4a0251d3c4c7d21eab41",
+  "sources": {
+    "README.md": {
+      "sha256": "90d16f5821047bca7827d9a553f501272f3e6e3c647d4a0251d3c4c7d21eab41"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Function\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.Topology.Algebra.InfiniteSum.Real\n\nopen scoped BigOperators\n\nnoncomputable def kalmykovKarpReciprocalGammaTerm\n    (g : ℕ → ℝ) (x μ : ℝ) (n : ℕ) : ℝ :=\n  g n * x ^ n / Real.Gamma (μ + (n : ℝ))\n\n/-- The first sentence of Kalmykov and Karp's Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ g : ℕ → ℝ,\n    (∀ n : ℕ, 0 ≤ g n) →\n    (∃ n : ℕ, 0 < g n) →\n    (∀ N i : ℕ, g N = 0 → g (N + i) = 0) →\n    (∀ n : ℕ, g n * g (n + 2) ≤ g (n + 1) ^ 2) →\n    ∀ x : ℝ, 0 ≤ x →\n      let G : ℝ → ℝ := fun μ => ∑' n : ℕ, kalmykovKarpReciprocalGammaTerm g x μ n\n      (∀ μ : ℝ, 0 < μ →\n        Summable (kalmykovKarpReciprocalGammaTerm g x μ) ∧ 0 < G μ) ∧\n        ConcaveOn ℝ (Set.Ioi (0 : ℝ)) (fun μ => Real.log (G μ))\n",
+    "state": "preparing",
+    "target_digest": "0a85e21772a49bd5e95aa398feb0a615dc93d82e2d5e792fe9d237229b21f46b"
+  },
+  "target_id": "proposition"
+}

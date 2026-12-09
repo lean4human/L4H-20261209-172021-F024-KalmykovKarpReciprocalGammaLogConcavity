@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value x = 0 is included and retains the index-zero term because x ^ 0 = 1. Positive μ and n ≥ 0 put the Gamma argument in its positive domain.",
+      "clause": "reciprocal-gamma-series",
+      "conclusion": "Substitution of the term definition into the local G gives exactly equation (20), with G_x as the manuscript’s notation for the paper’s g(μ,x).",
+      "definitions": "The term definition multiplies g n by the natural power x ^ n and divides by Euler’s Real.Gamma at μ + (n : ℝ). The local let defines G as the corresponding real tsum.",
+      "dependencies": "The definition uses natural powers, real division, Real.Gamma and the real tsum. The next conjunct explicitly requires summability at each positive μ.",
+      "hypotheses": "After fixing the coefficient sequence under the stated hypotheses, quantify over every real x ≥ 0. The same fixed x is used throughout each G, whose two obligations concern μ > 0.",
+      "nonvacuity": "For instance, the sequence with g₀ = 1 and every later term zero satisfies the hypotheses and gives G(μ) = 1 / Γ(μ) for every allowed x.",
+      "quantifiers": "The coefficient sequence is fixed first. For every real x with 0 ≤ x, G is a function of a real parameter μ and sums over natural indices starting at zero.",
+      "scope_and_credit": "Kalmykov and Karp give this formula in §3, equation (20), on p. 8 of arXiv:1206.4814v1. The factorial-denominator formula (8) belongs to Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint x = 0 is included and μ = 0 is excluded. A finite positive prefix gives a finite sum, and an infinite positive prefix has summable terms by the Gamma recurrence and bounded coefficient ratios.",
+      "clause": "positive-sum-and-log-concavity",
+      "conclusion": "The target conjoins summability and strict positivity of the sum with non-strict concavity of its logarithm. This realizes the first sentence as a proposition about an actual positive function.",
+      "definitions": "Summable expresses convergence of the real series and G is its tsum. Real.log takes the natural logarithm of the positive sum, and ConcaveOn gives the ordinary real concavity inequality.",
+      "dependencies": "Real.Gamma is positive on positive arguments and the Gamma recurrence gives the term-ratio bound. The hypothesis on the coefficients bounds g(n+1)/g(n) by g₁/g₀ on positive support.",
+      "hypotheses": "The only coefficient hypotheses governing this conclusion are nonnegativity, a positive term, the zero-tail condition and adjacent log-concavity. No weighted coefficient assumption is added.",
+      "nonvacuity": "The conditions imply g₀ > 0, so the zeroth summand is positive throughout the domain. On infinite positive support the term ratio is bounded by x(g₁/g₀)/(μ+n) for x > 0, which tends to zero.",
+      "quantifiers": "For every admissible g and every real x ≥ 0, both obligations hold. The first quantifies over all positive real μ and the second over convex combinations on the entire positive real interval.",
+      "scope_and_credit": "Page 1 defines log-concavity as concavity of the logarithm of a positive function. The first sentence of Conjecture 1 on p. 9 asks for full log-concavity, while Theorem 2 gives the discrete Wright result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero sequence is excluded by the positive-entry condition. Individual zero terms are permitted in a zero tail, and strictly positive infinite sequences are allowed.",
+      "clause": "nontrivial-nonnegative-coefficients",
+      "conclusion": "These are antecedents of the target for every sequence, so the formula and function-level conclusion apply to the entire admissible class.",
+      "definitions": "The natural-number source of g includes the index zero, and the codomain ℝ realizes the manuscript’s real coefficients.",
+      "dependencies": "Pointwise nonnegativity converts an entry unequal to zero into a strictly positive entry. The separate zero-tail condition then forces g₀ to be positive.",
+      "hypotheses": "Under pointwise nonnegativity, a nontrivial sequence has a strictly positive entry. The manuscript’s wording and the existential Lean hypothesis therefore express the same requirement.",
+      "nonvacuity": "The constant unit sequence satisfies pointwise nonnegativity and has a positive entry at index zero. Its adjacent inequalities hold with equality and its zero-tail antecedent is never triggered.",
+      "quantifiers": "Lean quantifies over every real-valued sequence on the naturals. Nonnegativity is required for every index, and a positive value is required at at least one index.",
+      "scope_and_credit": "Theorem 2 on p. 8 states the nontrivial nonnegative sequence hypothesis, and §1 on p. 2 describes the same family as doubly positive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first constraint compares g₀g₂ with g₁². There is no center index zero requiring a negative predecessor, and the condition continues to hold across a zero tail.",
+      "clause": "adjacent-coefficient-log-concavity",
+      "conclusion": "This hypothesis supplies the ordinary coefficient log-concavity in Theorem 2. The output concavity still concerns the logarithm of the real sum as a function of μ.",
+      "definitions": "The manuscript’s adjacent log-concavity inequality compares the square of the center to the product of its two neighboring coefficients. Lean uses the identical square and product.",
+      "dependencies": "The natural index shift gives a one-to-one translation between positive center indices and the Lean binder, so truncated subtraction is unnecessary.",
+      "hypotheses": "The condition is a weak inequality at every internal center index of the natural index set. Its Lean orientation puts the neighbor product on the left of ≤.",
+      "nonvacuity": "The constant unit sequence is an admissible equality case. The sequence with only g₀ positive is an admissible finite-support example.",
+      "quantifiers": "Each manuscript center index m ≥ 1 corresponds uniquely to the Lean center n + 1 with n in ℕ. Its predecessor is n and its successor is n + 2.",
+      "scope_and_credit": "The adjacent inequality is in §1 on p. 2 and is the hypothesis invoked in Theorem 2. The stronger factor (m+1)/m on p. 7 describes the separate Theorem 1 case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset i = 0 repeats the same zero. If N = 0 and g₀ = 0, all indices would be zero, which is inconsistent with the required positive entry.",
+      "clause": "zero-tail",
+      "conclusion": "The direction is from a zero at N to zeros at every subsequent index. In conjunction with a positive entry, the sequence has a nonempty positive prefix.",
+      "definitions": "A zero at index N forces a zero at N+i. This is the specific zero-tail convention stated in the paper, including the case of a zero at the initial index.",
+      "dependencies": "For any k ≥ N the natural offset k − N writes k as N+i. This identifies the displayed implication with the statement that every term following a zero stays zero.",
+      "hypotheses": "The zero implication is a separate antecedent, in addition to pointwise nonnegativity, a positive entry and adjacent log-concavity.",
+      "nonvacuity": "An all-positive sequence satisfies this implication for every pair of indices. A sequence that is positive up to a finite index and then zero can also satisfy all hypotheses.",
+      "quantifiers": "The implication holds for every natural index N and every natural offset i. Quantification in Lean includes all integer offsets i ≥ 0 and every index N of the sequence.",
+      "scope_and_credit": "The specific convention is in §1, p. 2, and is used when Theorem 2 describes its sequence as having no internal zeros.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd70610660d4945c5d4599ed37a99709f5c0c6508d7b0a60612c671401add273",
+  "repository": "lean4human/L4H-20261209-172021-F024-KalmykovKarpReciprocalGammaLogConcavity",
+  "reviewer_operation": "site-review-Xsg0toSnELKsj839rOPe9DTtwuV7FbgCv-jG5b_5O4w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete first sentence of Conjecture 1 was checked against arXiv:1206.4814v1 p. 9, including the reference to Theorem 2, the function of μ, the open positive interval and the quantification over fixed nonnegative real x. Theorem 2 and equation (20) on p. 8, the definition of log-concavity on p. 1, and the sequence convention on p. 2 supply the remaining definitions and hypotheses. The frozen target explicitly represents convergence and positivity to make the logarithm concern the actual sum. For finite support or x = 0 the series is finite. Otherwise the inequalities bound consecutive positive coefficient ratios, and the Gamma recurrence bounds consecutive term ratios by x(g₁/g₀)/(μ+n), tending to zero. Positivity follows from g₀ > 0 and positivity of Euler’s Gamma on this domain. The paper’s following sentence asks for strict degreewise positivity of a shifted Turánian on a wider parameter domain, which is the separate numbered target L4H-20261209-165233-9D96-KalmykovKarpReciprocalGammaTuranianCoefficients.",
+  "source_digest": "90d16f5821047bca7827d9a553f501272f3e6e3c647d4a0251d3c4c7d21eab41",
+  "target_id": "proposition"
+}
